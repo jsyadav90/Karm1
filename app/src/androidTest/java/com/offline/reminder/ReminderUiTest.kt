@@ -25,7 +25,7 @@ class ReminderUiTest {
     @Test
     fun settingsChangeKeepsSettingsScreenVisible() {
         composeRule.onAllNodesWithText("Settings").onLast().performClick()
-        composeRule.onNodeWithContentDescription("Dark mode").performClick()
+        composeRule.onNodeWithContentDescription("Dark theme").performClick()
         composeRule.onAllNodesWithText("Settings").onFirst().assertIsDisplayed()
     }
 
@@ -33,10 +33,11 @@ class ReminderUiTest {
     fun addReminderAndDisplayIt() {
         composeRule.onNodeWithContentDescription("Add reminder").performClick()
         composeRule.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Production UI test")
+        composeRule.onNodeWithText("Tomorrow").performClick()
         composeRule.onNodeWithText("Production UI test").assertExists()
         composeRule.onNodeWithText("Save").performClick()
         composeRule.onAllNodesWithText("All").onLast().performClick()
-        composeRule.onNodeWithText("Overdue").performClick()
+        composeRule.onAllNodesWithText("All").onFirst().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("Production UI test").fetchSemanticsNodes().isNotEmpty()
         }

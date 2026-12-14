@@ -26,7 +26,7 @@ interface ReminderDao {
     @Delete
     suspend fun delete(reminder: ReminderEntity)
 
-    @Query("UPDATE reminders SET completed = :completed, completedAt = :completedAt, updatedAt = :updatedAt WHERE id = :id")
+    @Query("UPDATE reminders SET completed = :completed, active = CASE WHEN :completed = 1 THEN 0 ELSE 1 END, completedAt = :completedAt, snoozedUntil = NULL, snoozeCount = CASE WHEN :completed = 0 THEN 0 ELSE snoozeCount END, updatedAt = :updatedAt WHERE id = :id")
     suspend fun setCompleted(id: Long, completed: Boolean, completedAt: Long?, updatedAt: Long)
 
     @Query("UPDATE reminders SET completedAt = :completedAt, completedOccurrenceCount = completedOccurrenceCount + 1, updatedAt = :updatedAt WHERE id = :id")

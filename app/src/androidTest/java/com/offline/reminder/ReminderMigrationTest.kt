@@ -14,7 +14,7 @@ import java.io.File
 @RunWith(AndroidJUnit4::class)
 class ReminderMigrationTest {
     @Test
-    fun migrateVersion1To3PreservesReminder() {
+    fun migrateVersion1To5PreservesReminder() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val file = File(context.cacheDir, "migration-test.db")
         file.delete()
@@ -35,13 +35,14 @@ class ReminderMigrationTest {
         val supportDb = FrameworkSQLiteOpenHelperFactory().create(config).writableDatabase
         ReminderDatabase.MIGRATIONS.forEach { it.migrate(supportDb) }
 
-        val cursor = supportDb.query("SELECT title,dueAt,ringtoneUri,completedOccurrenceCount,snoozeCount FROM reminders WHERE id=7")
+        val cursor = supportDb.query("SELECT title,dueAt,ringtoneUri,completedOccurrenceCount,snoozeCount,skippedOccurrenceDates FROM reminders WHERE id=7")
         assertTrue(cursor.moveToFirst())
         assertEquals("Migration", cursor.getString(0))
         assertTrue(cursor.isNull(1))
         assertTrue(cursor.isNull(2))
         assertEquals(0, cursor.getInt(3))
         assertEquals(0, cursor.getInt(4))
+        assertEquals("", cursor.getString(5))
         cursor.close()
         supportDb.close()
         file.delete()

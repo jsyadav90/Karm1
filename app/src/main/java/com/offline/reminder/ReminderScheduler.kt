@@ -24,6 +24,8 @@ object ReminderScheduler {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) return false
         val trigger = reminder.snoozedUntil ?: reminder.scheduledAt
         if (!reminder.active || reminder.completed || trigger <= System.currentTimeMillis()) return false
+        if (reminder.snoozedUntil == null && reminder.recurrenceType != "NONE" &&
+            !RecurrenceEngine.isWithinRepeatEnd(reminder, reminder.scheduledAt)) return false
 
         val intent = Intent(context, ReminderReceiver::class.java).apply {
             putExtra("reminder_id", reminder.id)
@@ -34,6 +36,17 @@ object ReminderScheduler {
             putExtra("reminder_id", reminder.id)
             putExtra("title", reminder.title)
             putExtra("description", reminder.description)
+            putExtra("due_at", reminder.dueAt ?: -1L)
+            putExtra("priority", reminder.priority)
+            putExtra("alarm_type", reminder.alarmType)
+            putExtra("scheduled_at", reminder.scheduledAt)
+            putExtra("recurrence_type", reminder.recurrenceType)
+            putExtra("weekdays", reminder.weekdays)
+            putExtra("repeat_until", reminder.repeatUntil ?: -1L)
+            putExtra("snooze_minutes", reminder.snoozeMinutes)
+            putExtra("snooze_count", reminder.snoozeCount)
+            putExtra("snooze_limit", context.getSharedPreferences("reminder_settings", Context.MODE_PRIVATE)
+                .getInt("snooze_limit", 5).let { if (it < 1) 5 else it })
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
         }
         val showPending = PendingIntent.getActivity(context, reminder.id.toInt() + 700000, showIntent, flags)

@@ -15,8 +15,8 @@ class SnoozeReceiver : BroadcastReceiver() {
                 val dao = ReminderDatabase.get(context).reminderDao()
                 val reminder = dao.getById(id) ?: return@launch
                 val prefs = context.getSharedPreferences("reminder_settings", Context.MODE_PRIVATE)
-                val limit = prefs.getInt("snooze_limit", -1)
-                if (limit >= 0 && reminder.snoozeCount >= limit) {
+                val limit = prefs.getInt("snooze_limit", 5).let { if (it < 1) 5 else it }
+                if (!reminder.active || reminder.completed || reminder.snoozeCount >= limit) {
                     AlarmPlaybackService.stop(context)
                     return@launch
                 }
@@ -27,6 +27,7 @@ class SnoozeReceiver : BroadcastReceiver() {
                 dao.snooze(id, until, count, System.currentTimeMillis())
                 context.getSystemService(Context.NOTIFICATION_SERVICE)?.let { service ->
                     (service as android.app.NotificationManager).cancel(id.toInt())
+                    (service as android.app.NotificationManager).cancel(id.toInt() + 600000)
                 }
                 AlarmPlaybackService.stop(context)
                 ReminderScheduler.schedule(context, reminder.copy(snoozedUntil = until, snoozeCount = count))

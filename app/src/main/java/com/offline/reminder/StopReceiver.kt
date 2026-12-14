@@ -19,10 +19,13 @@ class StopReceiver : BroadcastReceiver() {
                     dao.setCompleted(id, true, now, now)
                     ReminderScheduler.cancel(context, id)
                 } else {
-                    dao.completeOccurrence(id, now, now)
+                    val updated = ReminderRepository(dao).completeOccurrence(reminder)
+                    ReminderScheduler.cancel(context, id)
+                    if (!updated.completed) ReminderScheduler.schedule(context, updated)
                 }
                 context.getSystemService(Context.NOTIFICATION_SERVICE)?.let { service ->
                     (service as android.app.NotificationManager).cancel(id.toInt())
+                    (service as android.app.NotificationManager).cancel(id.toInt() + 600000)
                 }
                 AlarmPlaybackService.stop(context)
             } finally { pending.finish() }
