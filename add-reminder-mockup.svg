@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="1216" viewBox="0 0 768 1216" role="img" aria-labelledby="title description">
+  <title id="title">Add Reminder form mockup</title>
+  <desc id="description">Illustrative light-theme mobile mockup of the redesigned reminder form.</desc>
+  <defs>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f7fa"/>
+      <stop offset="1" stop-color="#eaf1f4"/>
+    </linearGradient>
+    <linearGradient id="save" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#347b56"/>
+      <stop offset="1" stop-color="#205d3d"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="10" flood-color="#3d5963" flood-opacity=".10"/>
+    </filter>
+    <style>
+      .sans { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #17211d; }
+      .label { font-size: 19px; font-weight: 650; }
+      .subtle { fill: #64716d; font-size: 16px; }
+      .control { fill: #fff; stroke: #bdc9ce; stroke-width: 1.5; }
+      .icon-stroke { fill: none; stroke: #26332e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="768" height="1536" fill="url(#page)"/>
+  <circle cx="654" cy="104" r="118" fill="#d9eee4" opacity=".58"/>
+
+  <!-- Header -->
+  <path d="M56 82h-22m0 0 12-12m-12 12 12 12" class="icon-stroke"/>
+  <text x="102" y="78" class="sans" font-size="35" font-weight="700">Add Reminder</text>
+  <text x="102" y="112" class="sans" font-size="21" fill="#62706c">Create a new reminder</text>
+  <g transform="translate(598 43)">
+    <rect x="4" y="9" width="72" height="60" rx="12" fill="#fff" stroke="#90b5a5" stroke-width="3"/>
+    <path d="M5 24h70V18a9 9 0 0 0-9-9H14a9 9 0 0 0-9 9z" fill="#47866a"/>
+    <path d="M22 4v13m34-13v13" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <g fill="#c6ddd4">
+      <rect x="17" y="34" width="13" height="10" rx="2"/><rect x="37" y="34" width="13" height="10" rx="2"/><rect x="57" y="34" width="10" height="10" rx="2"/>
+      <rect x="17" y="51" width="13" height="10" rx="2"/><rect x="37" y="51" width="13" height="10" rx="2"/><rect x="57" y="51" width="10" height="10" rx="2"/>
+    </g>
+    <circle cx="80" cy="68" r="23" fill="#4a9367"/>
+    <path d="M80 55c-7 0-9 5-9 12v5l-4 5h26l-4-5v-5c0-7-2-12-9-12m-3 27a3 3 0 0 0 6 0" fill="#fff"/>
+  </g>
+
+  <!-- Main form surface -->
+  <rect x="12" y="145" width="744" height="1050" rx="34" fill="#fbfcfc" stroke="#d7e1e3" stroke-width="1.5" filter="url(#shadow)"/>
+
+  <!-- Title field -->
+  <rect x="36" y="166" width="62" height="58" rx="16" fill="#e9eef0"/>
+  <path d="m55 204 23-23 8 8-23 23-10 2zM75 184l8 8" class="icon-stroke"/>
+  <text x="126" y="188" class="sans label">Reminder Title <tspan fill="#c43d3d">*</tspan></text>
+  <rect x="126" y="202" width="603" height="50" rx="13" class="control"/>
+  <text x="145" y="234" class="sans" font-size="19" fill="#75807d">Enter reminder title</text>
+
+  <!-- Description field -->
+  <rect x="36" y="270" width="62" height="58" rx="16" fill="#e9eef0"/>
+  <rect x="55" y="284" width="25" height="30" rx="3" class="icon-stroke"/>
+  <path d="M61 292h13m-13 6h13m-13 6h9" class="icon-stroke"/>
+  <text x="126" y="292" class="sans label">Description</text>
+  <rect x="126" y="306" width="603" height="80" rx="13" class="control"/>
+  <text x="145" y="337" class="sans" font-size="19" fill="#75807d">Add description (optional)</text>
+
+  <!-- Schedule highlight -->
+  <rect x="36" y="410" width="702" height="84" rx="18" fill="#eaf4ef"/>
+  <rect x="48" y="423" width="52" height="56" rx="14" fill="#dceee4"/>
+  <rect x="61" y="437" width="26" height="26" rx="3" fill="none" stroke="#246345" stroke-width="3"/>
+  <path d="M61 444h26m-19-12v9m12-9v9" stroke="#246345" stroke-width="3" stroke-linecap="round"/>
+  <text x="116" y="459" class="sans" font-size="18" font-weight="700">Reminder Date &amp; Time <tspan fill="#c43d3d">*</tspan></text>
+  <rect x="357" y="426" width="190" height="52" rx="13" class="control"/>
+  <path d="M376 442h18v18h-18zm0 5h18m5-9v7m-10-11v8" class="icon-stroke" stroke-width="2.4"/>
+  <text x="405" y="458" class="sans" font-size="17">Dec 14, 2026</text>
+  <rect x="557" y="426" width="169" height="52" rx="13" class="control"/>
+  <circle cx="582" cy="452" r="11" fill="none" stroke="#26332e" stroke-width="2.5"/>
+  <path d="M582 445v8l6 4" class="icon-stroke" stroke-width="2.5"/>
+  <text x="603" y="458" class="sans" font-size="17">8:30 AM</text>
+
+  <!-- Due date -->
+  <rect x="48" y="515" width="52" height="56" rx="14" fill="#e9eef0"/>
+  <rect x="61" y="529" width="26" height="26" rx="3" fill="none" stroke="#26332e" stroke-width="3"/>
+  <path d="M61 536h26m-19-12v9m12-9v9m-6 7v9m-4-4h8" class="icon-stroke" stroke-width="2.5"/>
+  <text x="116" y="550" class="sans" font-size="18" font-weight="700">Due Date <tspan font-weight="400">(Optional)</tspan></text>
+  <rect x="357" y="519" width="190" height="48" rx="13" class="control"/>
+  <path d="M376 533h18v18h-18zm0 5h18m5-9v7" class="icon-stroke" stroke-width="2.2"/>
+  <text x="405" y="550" class="sans" font-size="16" fill="#58635f">Select date</text>
+  <rect x="557" y="519" width="169" height="48" rx="13" class="control"/>
+  <circle cx="582" cy="543" r="10" fill="none" stroke="#26332e" stroke-width="2.4"/>
+  <path d="M582 537v7l5 3" class="icon-stroke" stroke-width="2.4"/>
+  <text x="603" y="550" class="sans" font-size="16" fill="#58635f">Select time</text>
+  <path d="M40 590h688" stroke="#dce4e5" stroke-width="1.5"/>
+
+  <!-- Reusable setting rows -->
+  <g>
+    <rect x="48" y="610" width="52" height="52" rx="14" fill="#e9eef0"/>
+    <path d="M74 622c-6 0-8 5-8 11v5l-4 5h24l-4-5v-5c0-6-2-11-8-11m-3 25a3 3 0 0 0 6 0" class="icon-stroke" stroke-width="2.5"/>
+    <text x="116" y="643" class="sans" font-size="18" font-weight="700">Reminder Type</text>
+    <rect x="357" y="615" width="190" height="44" rx="12" fill="#fff" stroke="#bdc9ce" stroke-width="1.5"/>
+    <text x="452" y="643" class="sans" font-size="17" text-anchor="middle">Notification</text>
+    <rect x="557" y="615" width="169" height="44" rx="12" fill="#d9efdd"/>
+    <path d="m579 636 6 6 12-13" fill="none" stroke="#23653e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="647" y="643" class="sans" font-size="17" font-weight="700" fill="#225f3b" text-anchor="middle">Alarm</text>
+  </g>
+  <path d="M40 677h688" stroke="#dce4e5" stroke-width="1.5"/>
+
+  <g>
+    <rect x="48" y="693" width="52" height="52" rx="14" fill="#e9eef0"/>
+    <path d="M62 735v-30m0 2h21l-5 7 5 7H62" class="icon-stroke" stroke-width="2.7"/>
+    <text x="116" y="726" class="sans" font-size="18" font-weight="700">Priority</text>
+    <rect x="357" y="698" width="115" height="44" rx="12" fill="#fff" stroke="#bdc9ce" stroke-width="1.5"/>
+    <text x="414" y="726" class="sans" font-size="17" text-anchor="middle">High</text>
+    <rect x="480" y="698" width="117" height="44" rx="12" fill="#d9efdd"/>
+    <path d="m492 719 5 5 10-11" fill="none" stroke="#23653e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="548" y="726" class="sans" font-size="17" font-weight="700" fill="#225f3b" text-anchor="middle">Medium</text>
+    <rect x="605" y="698" width="121" height="44" rx="12" fill="#fff" stroke="#bdc9ce" stroke-width="1.5"/>
+    <text x="665" y="726" class="sans" font-size="17" text-anchor="middle">Low</text>
+  </g>
+  <path d="M40 760h688" stroke="#dce4e5" stroke-width="1.5"/>
+
+  <g>
+    <rect x="48" y="776" width="52" height="52" rx="14" fill="#e9eef0"/>
+    <path d="M83 791a14 14 0 0 0-22 4m-1 0v-8m0 8h8m-21 17a14 14 0 0 0 22-4m1 0v8m0-8h-8" class="icon-stroke" stroke-width="2.5"/>
+    <text x="116" y="809" class="sans" font-size="18" font-weight="700">Repeat</text>
+    <rect x="357" y="781" width="369" height="44" rx="12" fill="#fff" stroke="#bdc9ce" stroke-width="1.5"/>
+    <text x="378" y="809" class="sans" font-size="17">None</text>
+    <path d="m700 799 8 8 8-8" class="icon-stroke" stroke-width="2.5"/>
+  </g>
+  <path d="M40 843h688" stroke="#dce4e5" stroke-width="1.5"/>
+
+  <g>
+    <rect x="48" y="859" width="52" height="52" rx="14" fill="#e9eef0"/>
+    <path d="M61 885h25m-25 0 8-8m-8 8 8 8m25-8H69m17 0-8-8m8 8-8 8" class="icon-stroke" stroke-width="2.5"/>
+    <text x="116" y="892" class="sans" font-size="18" font-weight="700">Sound &amp; Vibration</text>
+    <rect x="357" y="864" width="176" height="44" rx="12" fill="#eaf4ef"/>
+    <rect x="374" y="878" width="18" height="18" rx="4" fill="#23653e"/>
+    <path d="m378 887 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="403" y="893" class="sans" font-size="17" font-weight="600">Sound</text>
+    <rect x="545" y="864" width="181" height="44" rx="12" fill="#eaf4ef"/>
+    <rect x="562" y="878" width="18" height="18" rx="4" fill="#23653e"/>
+    <path d="m566 887 4 4 7-8" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/>
+    <text x="591" y="893" class="sans" font-size="17" font-weight="600">Vibration</text>
+  </g>
+
+  <!-- Ringtone selector -->
+  <rect x="357" y="923" width="369" height="54" rx="13" fill="#fff" stroke="#bdc9ce" stroke-width="1.5"/>
+  <path d="M378 955v-18l8 5v8l-8 5m16-13v9m5-13v17" class="icon-stroke" stroke-width="2.4"/>
+  <text x="418" y="956" class="sans" font-size="16" font-weight="600">Ringtone</text>
+  <text x="511" y="956" class="sans" font-size="15" fill="#56625e">System default alarm</text>
+  <path d="m704 944 7 7 7-7" class="icon-stroke" stroke-width="2.2"/>
+  <path d="M40 1000h688" stroke="#dce4e5" stroke-width="1.5"/>
+
+  <!-- Actions -->
+  <path d="M40 1000h688" stroke="#dce4e5" stroke-width="1.5"/>
+  <rect x="38" y="1020" width="298" height="62" rx="31" fill="#e9edef"/>
+  <text x="187" y="1059" class="sans" font-size="20" font-weight="700" text-anchor="middle">Cancel</text>
+  <rect x="354" y="1020" width="382" height="62" rx="31" fill="url(#save)"/>
+  <path d="m462 1050 10 10 19-21" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="568" y="1059" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="20" font-weight="700" fill="#fff" text-anchor="middle">Save Reminder</text>
+</svg>
