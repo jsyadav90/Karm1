@@ -1288,61 +1288,56 @@ fun EditorSection(
         "Priority" -> Icons.Default.Flag
         "Repeat" -> Icons.Default.Repeat
         "Sound & Vibration" -> Icons.Default.VolumeUp
+        "Custom interval", "Repeat every", "Monthly day", "Yearly date", "Repeat on", "Repeat end date (optional)" -> Icons.Default.Repeat
         else -> null
     }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val compact = maxWidth < 350.dp || fontScale > 1.1f
+        val compact = maxWidth < 345.dp || fontScale > 1.1f
         val sectionContent: @Composable ColumnScope.() -> Unit = {
-            if (title.isNotBlank()) {
-                if (compact || fullWidth) {
+            when {
+                title.isBlank() || fullWidth -> content()
+                compact -> {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         icon?.let { EditorIconTile(it, highlighted) }
                         Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     }
                     Spacer(Modifier.height(8.dp))
                     content()
-                    if (title.isNotBlank() && !highlighted) {
-                        Spacer(Modifier.height(10.dp))
-                        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
-                    }
-                } else {
-                    Row(
-                        Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        icon?.let { EditorIconTile(it, highlighted) }
-                        Text(
-                            title,
-                            Modifier.weight(0.9f),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold
-                        )
-                        Column(Modifier.weight(1.5f), content = content)
-                    }
-                    Spacer(Modifier.height(10.dp))
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
                 }
-            } else {
-                content()
+                else -> Row(
+                    Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    icon?.let { EditorIconTile(it, highlighted) }
+                    Text(
+                        title,
+                        Modifier.weight(0.85f),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Column(Modifier.weight(1.55f), content = content)
+                }
             }
         }
 
         if (highlighted) {
             Surface(
-                Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.28f)
+                Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                shape = RoundedCornerShape(14.dp),
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.24f)
             ) {
-                Column(Modifier.padding(12.dp), content = sectionContent)
+                Column(Modifier.padding(horizontal = 10.dp, vertical = 8.dp), content = sectionContent)
             }
-            Spacer(Modifier.height(8.dp))
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
         } else {
             Column(
-                Modifier.fillMaxWidth().padding(vertical = 8.dp),
+                Modifier.fillMaxWidth().padding(vertical = 5.dp),
                 content = sectionContent
             )
+        }
+        if (title.isNotBlank()) {
+            Spacer(Modifier.height(7.dp))
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
         }
     }
 }
@@ -1350,13 +1345,13 @@ fun EditorSection(
 @Composable
 private fun EditorIconTile(icon: ImageVector, highlighted: Boolean = false) {
     Surface(
-        modifier = Modifier.size(38.dp),
+        modifier = Modifier.size(34.dp),
         shape = RoundedCornerShape(12.dp),
         color = if (highlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
         else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.65f)
     ) {
         Box(contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurface)
+            Icon(icon, contentDescription = null, modifier = Modifier.size(19.dp), tint = MaterialTheme.colorScheme.onSurface)
         }
     }
 }
@@ -1391,12 +1386,13 @@ private fun ReminderDateTimeButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.heightIn(min = 48.dp),
-        enabled = enabled
+        modifier = modifier.heightIn(min = 44.dp),
+        enabled = enabled,
+        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
     ) {
-        Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(6.dp))
-        Text(text, Modifier.weight(1f), textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+        Icon(icon, contentDescription = null, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(2.dp))
+        Text(text, Modifier.weight(1f), style = MaterialTheme.typography.labelSmall, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 
@@ -1491,47 +1487,46 @@ fun AddEditReminderDialog(reminder: ReminderEntity?, initialDate: LocalDate? = n
 
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxSize()) {
-            TopAppBar(title = { Text(if (reminder == null) "Add Reminder" else "Edit Reminder") }, navigationIcon = { IconButton(onClick = onDismiss) { Icon(Icons.AutoMirrored.Filled.ArrowBack, "Back") } }, colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.surface))
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp),
+                Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Surface(
-                    modifier = Modifier.size(48.dp),
-                    shape = androidx.compose.foundation.shape.CircleShape,
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.CalendarMonth, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
-                    }
+                IconButton(onClick = onDismiss) {
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                 }
                 Column(Modifier.weight(1f)) {
                     Text(
-                        if (reminder == null) "Create a new reminder" else "Update your reminder",
-                        style = MaterialTheme.typography.titleMedium,
+                        if (reminder == null) "Add Reminder" else "Edit Reminder",
+                        style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
-                        "Set the details, time and repeat options",
+                        if (reminder == null) "Create a new reminder" else "Update your reminder",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
-                Icon(
-                    Icons.Default.Notifications,
-                    contentDescription = null,
-                    modifier = Modifier.size(28.dp),
-                    tint = MaterialTheme.colorScheme.primary
-                )
+                Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Default.CalendarMonth, contentDescription = null, modifier = Modifier.size(42.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.7f))
+                    Surface(
+                        Modifier.align(Alignment.BottomEnd).size(24.dp),
+                        shape = androidx.compose.foundation.shape.CircleShape,
+                        color = MaterialTheme.colorScheme.primary
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(Icons.Default.Notifications, contentDescription = null, modifier = Modifier.size(15.dp), tint = MaterialTheme.colorScheme.onPrimary)
+                        }
+                    }
+                }
             }
             Surface(
-                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp),
+                Modifier.weight(1f).fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
                 shape = RoundedCornerShape(24.dp),
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f))
             ) {
-            LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            LazyColumn(Modifier.fillMaxSize().padding(horizontal = 8.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             item { EditorSection("", fullWidth = true) {
                 EditorFieldRow("Reminder Title *", Icons.Default.Edit) {
                     OutlinedTextField(title, { title = it.take(120); titleError = false; duplicateError = false }, Modifier.fillMaxWidth(), placeholder = { Text("Enter reminder title") }, isError = titleError || duplicateError, supportingText = if (titleError) { { Text("A title is required") } } else null, singleLine = true)
@@ -1546,7 +1541,7 @@ fun AddEditReminderDialog(reminder: ReminderEntity?, initialDate: LocalDate? = n
                     ReminderDateTimePickerRow(
                         dateText = dateTime.format(DateTimeFormatter.ofPattern(datePattern)),
                         timeText = dateTime.format(DateTimeFormatter.ofPattern(timePattern)),
-                        compact = maxWidth < 180.dp || enlargedFont,
+                        compact = maxWidth < 175.dp || enlargedFont,
                         onDateClick = { showDate = true },
                         onTimeClick = { showTime = true }
                     )
@@ -1558,7 +1553,7 @@ fun AddEditReminderDialog(reminder: ReminderEntity?, initialDate: LocalDate? = n
                     ReminderDateTimePickerRow(
                         dateText = dueDateTime?.format(DateTimeFormatter.ofPattern(datePattern)) ?: "Select due date",
                         timeText = dueDateTime?.format(DateTimeFormatter.ofPattern(timePattern)) ?: "Select due time",
-                        compact = maxWidth < 180.dp || enlargedFont,
+                        compact = maxWidth < 175.dp || enlargedFont,
                         timeEnabled = dueDateTime != null,
                         onDateClick = { showDueDate = true },
                         onTimeClick = { if (dueDateTime != null) showDueTime = true }
@@ -1568,34 +1563,47 @@ fun AddEditReminderDialog(reminder: ReminderEntity?, initialDate: LocalDate? = n
                 if (dueDateTime != null) TextButton(onClick = { dueDateTime = null; dueError = false }) { Text("Clear due date") }
             } }
             item { EditorSection("Reminder Type") {
-                FlowRow(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    FilterChip(selected = alarmType == "NOTIFICATION", onClick = { alarmType = "NOTIFICATION" }, modifier = Modifier.heightIn(min = 48.dp), leadingIcon = { if (alarmType == "NOTIFICATION") Icon(Icons.Default.Check, null) }, label = { Text("Notification") })
-                    FilterChip(selected = alarmType == "LOUD_ALARM", onClick = { alarmType = "LOUD_ALARM" }, modifier = Modifier.heightIn(min = 48.dp), leadingIcon = { if (alarmType == "LOUD_ALARM") Icon(Icons.Default.Check, null) }, label = { Text("Alarm") })
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    listOf("NOTIFICATION" to "Notification", "LOUD_ALARM" to "Alarm").forEach { (value, label) ->
+                        val selected = alarmType == value
+                        OutlinedButton(
+                            onClick = { alarmType = value },
+                            modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                                contentColor = if (selected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                            )
+                        ) {
+                            if (selected) {
+                                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Spacer(Modifier.width(4.dp))
+                            }
+                            Text(label, style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
                 }
             } }
             item { EditorSection("Priority") {
-                FlowRow(
-                    Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     listOf("HIGH" to "High", "DEFAULT" to "Medium", "LOW" to "Low").forEach { (value, label) ->
                         val color = priorityColor(value)
-                        FilterChip(
-                            selected = priority == value,
+                        val selected = priority == value
+                        OutlinedButton(
                             onClick = { priority = value },
-                            label = { Text(label) },
-                            leadingIcon = { Icon(Icons.Default.Flag, contentDescription = null, tint = color) },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = color.copy(alpha = 0.18f),
-                                selectedLabelColor = color
+                            modifier = Modifier.weight(1f).heightIn(min = 44.dp),
+                            contentPadding = PaddingValues(horizontal = 3.dp, vertical = 4.dp),
+                            colors = ButtonDefaults.outlinedButtonColors(
+                                containerColor = if (selected) color.copy(alpha = 0.16f) else Color.Transparent,
+                                contentColor = if (selected) color else MaterialTheme.colorScheme.onSurface
                             )
-                        )
+                        ) {
+                            if (selected) {
+                                Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(15.dp), tint = color)
+                                Spacer(Modifier.width(2.dp))
+                            }
+                            Text(label, style = MaterialTheme.typography.labelSmall)
+                        }
                     }
                 }
             } }
